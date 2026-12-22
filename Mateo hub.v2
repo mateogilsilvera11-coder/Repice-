@@ -1,0 +1,123 @@
+
+-- MATEO HUB BLUE V2
+-- Menu visual para Roblox Studio
+-- LocalScript en StarterPlayerScripts
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local blue = Color3.fromRGB(0, 145, 255)
+local dark = Color3.fromRGB(7, 18, 35)
+local white = Color3.fromRGB(255, 255, 255)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MATEO_HUB_BLUE"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(280, 340)
+main.Position = UDim2.new(.5, -140, .5, -170)
+main.BackgroundColor3 = dark
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 14)
+
+local border = Instance.new("UIStroke")
+border.Color = blue
+border.Thickness = 2
+border.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 48)
+title.BackgroundColor3 = blue
+title.Text = "MATEO HUB BLUE V2"
+title.TextColor3 = white
+title.Font = Enum.Font.GothamBold
+title.TextSize = 19
+title.Parent = main
+
+Instance.new("UICorner", title).CornerRadius = UDim.new(0, 12)
+
+local floating = Instance.new("TextButton")
+floating.Size = UDim2.fromOffset(58, 58)
+floating.Position = UDim2.new(0, 20, .5, 0)
+floating.BackgroundColor3 = blue
+floating.Text = "MH"
+floating.TextColor3 = white
+floating.TextSize = 21
+floating.Font = Enum.Font.GothamBold
+floating.Parent = gui
+
+Instance.new("UICorner", floating).CornerRadius = UDim.new(1, 0)
+
+floating.Activated:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+local fov = Instance.new("Frame")
+fov.Size = UDim2.fromOffset(250, 250)
+fov.AnchorPoint = Vector2.new(.5, .5)
+fov.Position = UDim2.fromScale(.5, .5)
+fov.BackgroundTransparency = 1
+fov.Visible = false
+fov.Parent = gui
+
+Instance.new("UICorner", fov).CornerRadius = UDim.new(1, 0)
+
+local fovBorder = Instance.new("UIStroke")
+fovBorder.Color = blue
+fovBorder.Thickness = 2
+fovBorder.Parent = fov
+
+local crosshair = Instance.new("TextLabel")
+crosshair.Size = UDim2.fromOffset(40, 40)
+crosshair.AnchorPoint = Vector2.new(.5, .5)
+crosshair.Position = UDim2.fromScale(.5, .5)
+crosshair.BackgroundTransparency = 1
+crosshair.Text = "+"
+crosshair.TextColor3 = blue
+crosshair.TextSize = 34
+crosshair.Font = Enum.Font.GothamBold
+crosshair.Parent = gui
+
+local function makeButton(name, y, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(.88, 0, 0, 42)
+    button.Position = UDim2.new(.06, 0, 0, y)
+    button.BackgroundColor3 = Color3.fromRGB(15, 55, 95)
+    button.Text = name
+    button.TextColor3 = white
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    button.Parent = main
+
+    Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+    button.Activated:Connect(function()
+        callback(button)
+    end)
+end
+
+makeButton("FOV: OFF", 65, function(button)
+    fov.Visible = not fov.Visible
+    button.Text = fov.Visible and "FOV: ON" or "FOV: OFF"
+end)
+
+makeButton("CROSSHAIR: ON", 115, function(button)
+    crosshair.Visible = not crosshair.Visible
+    button.Text = crosshair.Visible and "CROSSHAIR: ON" or "CROSSHAIR: OFF"
+end)
+
+makeButton("NPC TRAINING", 165, function()
+    print("MATEO HUB: entrenamiento NPC")
+end)
+
+makeButton("FPS INFO", 215, function()
+    print("MATEO HUB BLUE V2 activo")
+end)
+
+makeButton("CERRAR", 265, function()
+    main.Visible = false
+end)
+
+print("MATEO HUB BLUE V2 iniciado")
